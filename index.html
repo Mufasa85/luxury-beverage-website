@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natura | Boissons Naturelles Premium</title>
+  <meta name="description" content="Des boissons naturelles, authentiques et responsables. Qualite, ecologie et innovation au service de votre bien-etre.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #4a7c59;
+      --green-light: #6b9b7a;
+      --green-pale: #e8f0eb;
+      --beige: #f5f0e8;
+      --beige-light: #faf8f5;
+      --cream: #fffdf9;
+      --white: #ffffff;
+      --black: #2d2d2d;
+      --gray: #6b6b6b;
+      --gray-light: #a0a0a0;
+      --pastel-mint: #d4e9dc;
+      --pastel-peach: #f8e8df;
+      --pastel-lavender: #e8e4f0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--black);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .opacity-0 { opacity: 0; }
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-400 { animation-delay: 400ms; }
+    .delay-500 { animation-delay: 500ms; }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.25rem 2rem;
+      transition: all 0.4s ease;
+    }
+
+    header.scrolled {
+      background-color: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+      padding: 1rem 2rem;
+    }
+
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--green);
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--black);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--beige-light) 50%, var(--pastel-mint) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 80%;
+      height: 150%;
+      background: radial-gradient(ellipse, var(--pastel-mint) 0%, transparent 70%);
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-right: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(74, 124, 89, 0.1);
+    }
+
+    .hero-badge svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: var(--black);
+    }
+
+    .hero-title span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .hero-description {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--gray);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(74, 124, 89, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--black);
+      border: 1px solid var(--beige);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-image {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: 2rem;
+      left: -2rem;
+      background: var(--white);
+      padding: 1.25rem 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-floating-card .icon {
+      width: 48px;
+      height: 48px;
+      background: var(--pastel-mint);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-floating-card .icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--green);
+    }
+
+    .hero-floating-card .text {
+      font-size: 0.85rem;
+    }
+
+    .hero-floating-card .text strong {
+      display: block;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .hero-floating-card .text span {
+      color: var(--gray);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 7rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--green-pale);
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+
+    .section-title span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .section-description {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.8;
+    }
+
+    /* Products Section */
+    .products {
+      background-color: var(--white);
+    }
+
+    .products-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .products-scroll {
+      display: flex;
+      gap: 2rem;
+      overflow-x: auto;
+      padding: 1rem 0 2rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .products-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      flex: 0 0 320px;
+      background: var(--beige-light);
+      border-radius: 24px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      transition: all 0.4s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-image {
+      position: relative;
+      height: 280px;
+      background: linear-gradient(135deg, var(--pastel-mint) 0%, var(--green-pale) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--white);
+      padding: 0.375rem 0.875rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .product-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    .product-btn {
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .product-btn:hover {
+      background: var(--green-light);
+      transform: scale(1.1);
+    }
+
+    .product-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--white);
+    }
+
+    /* Story Section */
+    .story {
+      background: var(--beige-light);
+    }
+
+    .story-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .story-image {
+      position: relative;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .story-image::after {
+      content: '';
+      position: absolute;
+      top: -1.5rem;
+      right: -1.5rem;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--green);
+      border-radius: 24px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .story-badge {
+      position: absolute;
+      bottom: 2rem;
+      right: -1rem;
+      background: var(--white);
+      padding: 1.25rem 1.75rem;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-badge-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 500;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .story-badge-text {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    .story-content {
+      padding: 2rem 0;
+    }
+
+    .story-content .section-badge {
+      margin-bottom: 1.5rem;
+    }
+
+    .story-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .story-content h2 span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .story-content p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .story-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .story-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .story-feature .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--pastel-mint);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .story-feature .icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--green);
+    }
+
+    .story-feature span {
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    /* Values Section */
+    .values {
+      background: var(--white);
+    }
+
+    .values-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+
+    .value-card {
+      background: linear-gradient(135deg, var(--beige-light) 0%, var(--cream) 100%);
+      padding: 2.5rem;
+      border-radius: 24px;
+      text-align: center;
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--green);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    .value-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+    }
+
+    .value-card:nth-child(1) .value-icon { background: var(--pastel-mint); }
+    .value-card:nth-child(2) .value-icon { background: var(--pastel-peach); }
+    .value-card:nth-child(3) .value-icon { background: var(--pastel-lavender); }
+
+    .value-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1.5rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: var(--green);
+    }
+
+    .value-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+
+    .value-description {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(135deg, var(--green-pale) 0%, var(--pastel-mint) 100%);
+    }
+
+    .testimonials-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    .testimonial-rating {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .testimonial-rating svg {
+      width: 18px;
+      height: 18px;
+      fill: #f7b32b;
+    }
+
+    .testimonial-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--black);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: var(--white);
+      font-size: 1rem;
+    }
+
+    .testimonial-info h4 {
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.125rem;
+    }
+
+    .testimonial-info span {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+
+    /* Contact Section */
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-form {
+      background: var(--beige-light);
+      padding: 3rem;
+      border-radius: 24px;
+      margin-top: 3rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      text-align: left;
+    }
+
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--beige);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      color: var(--black);
+      background: var(--white);
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+    }
+
+    .form-group textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      justify-content: center;
+      padding: 1.125rem 2rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 5rem 2rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand .logo {
+      color: var(--white);
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .footer-brand .logo span {
+      color: var(--gray-light);
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      color: var(--gray-light);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .footer-social a {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .footer-social a:hover {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .footer-social svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--white);
+    }
+
+    .footer-column h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-column a {
+      font-size: 0.95rem;
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--green-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.85rem;
+      color: var(--gray-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--gray-light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-light);
+    }
+
+    /* Mobile Styles */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 7rem 2rem 4rem;
+        text-align: center;
+      }
+
+      .hero-content {
+        padding-right: 0;
+        order: 2;
+      }
+
+      .hero-description {
+        margin: 0 auto 2.5rem;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-image {
+        order: 1;
+        margin-bottom: 2rem;
+      }
+
+      .hero-image img {
+        height: 400px;
+      }
+
+      .hero-floating-card {
+        display: none;
+      }
+
+      .story-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .story-image {
+        order: -1;
+      }
+
+      .story-image img {
+        height: 400px;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-radius: 0 0 20px 20px;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: span 1;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-social {
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .product-card {
+        flex: 0 0 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-container">
+      <a href="#" class="logo">Natura<span>.</span></a>
+      <nav id="nav">
+        <a href="#hero">Accueil</a>
+        <a href="#products">Produits</a>
+        <a href="#story">Notre Histoire</a>
+        <a href="#values">Nos Valeurs</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="mobile-menu-btn" id="menuBtn" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in-up opacity-0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        100% Naturel
+      </div>
+      <h1 class="hero-title animate-fade-in-up opacity-0 delay-100">
+        Des boissons <span>naturelles</span> pour votre bien-etre
+      </h1>
+      <p class="hero-description animate-fade-in-up opacity-0 delay-200">
+        Decouvrez notre gamme de boissons artisanales, elaborees avec des ingredients naturels soigneusement selectionnes pour vous offrir le meilleur de la nature.
+      </p>
+      <div class="hero-buttons animate-fade-in-up opacity-0 delay-300">
+        <a href="#products" class="btn btn-primary">
+          Decouvrir nos produits
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#story" class="btn btn-secondary">Notre histoire</a>
+      </div>
+    </div>
+    <div class="hero-image animate-fade-in opacity-0 delay-400">
+      <img src="images/hero-lifestyle.jpg" alt="Amis partageant des boissons naturelles">
+      <div class="hero-floating-card animate-float">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <path d="M22 4L12 14.01l-3-3"/>
+          </svg>
+        </div>
+        <div class="text">
+          <strong>+15 000 clients</strong>
+          <span>nous font confiance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products">
+    <div class="products-container">
+      <div class="section-header">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+          Nos produits
+        </span>
+        <h2 class="section-title">Une selection <span>naturelle</span></h2>
+        <p class="section-description">Des boissons crafted avec passion, pour des moments de pur plaisir et de bien-etre quotidien.</p>
+      </div>
+      
+      <div class="products-scroll">
+        <div class="product-card">
+          <div class="product-image">
+            <img src="images/lifestyle-1.jpg" alt="Jus de fruits frais">
+            <span class="product-tag">Best-seller</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Jus Presses</p>
+            <h3 class="product-name">Energie Tropicale</h3>
+            <p class="product-description">Mangue, ananas et passion pour un boost de vitalite naturel.</p>
+            <div class="product-footer">
+              <span class="product-price">8,90 EUR</span>
+              <button class="product-btn" aria-label="Ajouter au panier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="images/lifestyle-2.jpg" alt="Eau petillante naturelle">
+            <span class="product-tag">Nouveau</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Eaux Minerales</p>
+            <h3 class="product-name">Source Alpine</h3>
+            <p class="product-description">Eau petillante naturelle des Alpes, pure et rafraichissante.</p>
+            <div class="product-footer">
+              <span class="product-price">4,50 EUR</span>
+              <button class="product-btn" aria-label="Ajouter au panier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="images/lifestyle-3.jpg" alt="The bio aux herbes">
+          </div>
+          <div class="product-info">
+            <p class="product-category">Infusions Bio</p>
+            <h3 class="product-name">Serenite Vegetale</h3>
+            <p class="product-description">Camomille, verveine et tilleul pour des nuits paisibles.</p>
+            <div class="product-footer">
+              <span class="product-price">12,90 EUR</span>
+              <button class="product-btn" aria-label="Ajouter au panier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-image">
+            <img src="images/lifestyle-4.jpg" alt="Jus detox vert">
+            <span class="product-tag">Populaire</span>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Detox</p>
+            <h3 class="product-name">Green Boost</h3>
+            <p class="product-description">Epinard, concombre, pomme et gingembre frais.</p>
+            <div class="product-footer">
+              <span class="product-price">9,90 EUR</span>
+              <button class="product-btn" aria-label="Ajouter au panier">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Section -->
+  <section class="story" id="story">
+    <div class="story-container">
+      <div class="story-image">
+        <img src="images/brand-story.jpg" alt="Notre atelier de production">
+        <div class="story-badge">
+          <div class="story-badge-number">10+</div>
+          <div class="story-badge-text">annees d'expertise</div>
+        </div>
+      </div>
+      <div class="story-content">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          Notre histoire
+        </span>
+        <h2>Une passion pour les <span>saveurs authentiques</span></h2>
+        <p>
+          Depuis 2014, Natura s'engage a creer des boissons qui respectent votre sante et notre planete. Chaque bouteille raconte l'histoire de producteurs locaux passionnes et d'ingredients soigneusement selectionnes.
+        </p>
+        <p>
+          Notre mission est simple : vous offrir le meilleur de la nature dans chaque gorgee, sans compromis sur la qualite ni sur l'environnement.
+        </p>
+        <div class="story-features">
+          <div class="story-feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                <path d="M22 4L12 14.01l-3-3"/>
+              </svg>
+            </div>
+            <span>100% Bio</span>
+          </div>
+          <div class="story-feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <span>Sans additifs</span>
+          </div>
+          <div class="story-feature">
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+              </svg>
+            </div>
+            <span>Local</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="values" id="values">
+    <div class="section-header">
+      <span class="section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        Nos valeurs
+      </span>
+      <h2 class="section-title">Ce qui nous <span>anime</span></h2>
+      <p class="section-description">Trois piliers fondamentaux guident chacune de nos decisions et creations.</p>
+    </div>
+
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 1010 10H12V2z"/>
+            <path d="M12 2a10 10 0 0110 10"/>
+            <path d="M12 8v8M8 12h8"/>
+          </svg>
+        </div>
+        <h3 class="value-title">Ecologie</h3>
+        <p class="value-description">Emballages recyclables, circuits courts et engagement zero dechet. Chaque geste compte pour notre planete.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3 class="value-title">Qualite</h3>
+        <p class="value-description">Ingredients premium selectionnes avec soin, processus de fabrication artisanal et controle qualite rigoureux.</p>
+      </div>
+
+      <div class="value-card">
+        <div class="value-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/>
+            <path d="M12 17h.01"/>
+          </svg>
+        </div>
+        <h3 class="value-title">Innovation</h3>
+        <p class="value-description">Recherche constante de nouvelles saveurs et techniques pour vous surprendre et vous ravir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-header">
+      <span class="section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+        Temoignages
+      </span>
+      <h2 class="section-title">Ce que disent nos <span>clients</span></h2>
+      <p class="section-description">Decouvrez les experiences de ceux qui ont adopte nos boissons au quotidien.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Des jus exceptionnels ! Le gout est incomparable avec ce qu'on trouve en supermarche. Je recommande a 100%."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ML</div>
+          <div class="testimonial-info">
+            <h4>Marie Laurent</h4>
+            <span>Cliente fidele depuis 2021</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-rating">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="testimonial-text">"Enfin une marque qui allie gout et engagement ecologique. Les infusions sont devenues mon rituel du soir."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TD</div>
+          <div class="testimonial-info">
+            <h4>Thomas Dubois</h4>
+            <span>Amateur de the bio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="contact-container">
+      <div class="section-header">
+        <span class="section-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <path d="M22 6l-10 7L2 6"/>
+          </svg>
+          Contact
+        </span>
+        <h2 class="section-title">Une question ? <span>Ecrivez-nous</span></h2>
+        <p class="section-description">Notre equipe est a votre ecoute pour repondre a toutes vos questions.</p>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" name="name" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="subject">Sujet</label>
+          <input type="text" id="subject" name="subject" placeholder="Comment pouvons-nous vous aider ?">
+        </div>
+        <div class="form-group full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          Envoyer le message
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="logo">Natura<span>.</span></a>
+          <p>Des boissons naturelles et responsables pour un quotidien plus sain et plus savoureux.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h4>Produits</h4>
+          <ul>
+            <li><a href="#">Jus presses</a></li>
+            <li><a href="#">Infusions bio</a></li>
+            <li><a href="#">Eaux minerales</a></li>
+            <li><a href="#">Coffrets cadeaux</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="#">Notre histoire</a></li>
+            <li><a href="#">Nos valeurs</a></li>
+            <li><a href="#">Carrieres</a></li>
+            <li><a href="#">Presse</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Livraison</a></li>
+            <li><a href="#">Retours</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>2024 Natura. Tous droits reserves.</p>
+        <div class="footer-links">
+          <a href="#">Mentions legales</a>
+          <a href="#">Politique de confidentialite</a>
+          <a href="#">CGV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    const header = document.getElementById('header');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      menuBtn.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        menuBtn.classList.remove('active');
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.opacity-0').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth horizontal scroll for products
+    const productsScroll = document.querySelector('.products-scroll');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    if (productsScroll) {
+      productsScroll.addEventListener('mousedown', (e) => {
+        isDown = true;
+        startX = e.pageX - productsScroll.offsetLeft;
+        scrollLeft = productsScroll.scrollLeft;
+      });
+
+      productsScroll.addEventListener('mouseleave', () => {
+        isDown = false;
+      });
+
+      productsScroll.addEventListener('mouseup', () => {
+        isDown = false;
+      });
+
+      productsScroll.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - productsScroll.offsetLeft;
+        const walk = (x - startX) * 2;
+        productsScroll.scrollLeft = scrollLeft - walk;
+      });
+    }
+
+    // Form submission
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = new FormData(contactForm);
+        const data = Object.fromEntries(formData);
+        
+        // Simple validation feedback
+        alert('Merci pour votre message ! Nous vous repondrons dans les plus brefs delais.');
+        contactForm.reset();
+      });
+    }
+
+    // Add floating animation to cards on scroll
+    const cards = document.querySelectorAll('.product-card, .value-card, .testimonial-card');
+    
+    const cardObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = `${index * 100}ms`;
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'all 0.6s ease-out';
+      cardObserver.observe(card);
+    });
+  </script>
+</body>
+</html>
